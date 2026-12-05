@@ -1,0 +1,9 @@
+# Local database settings (may contain a password)
+config.php
+
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
