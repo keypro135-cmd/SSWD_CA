@@ -1,20 +1,17 @@
 <?php
 
-// Open the database connection before loading bookings.
 require __DIR__ . '/database.php';
 
 $bookings = [];
 $loadError = '';
 
-
 try {
-    // Show the most recently added bookings first.
+    // Load the fields shown in the table, with the newest bookings first.
     $result = $conn->query(
-        'SELECT id, first_name, last_name, room_number
+        'SELECT id, first_name, last_name, room_number, check_in, check_out, status
          FROM bookings ORDER BY id DESC'
     );
 
-    // Keep each row in an array so the page can display it below.
     while ($row = $result->fetch_assoc()) {
         $bookings[] = $row;
     }
@@ -58,18 +55,27 @@ $conn->close();
                             <th>Booking Ref</th>
                             <th>Guest</th>
                             <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($bookings as $booking): ?>
                             <?php
-                            // Join the two name fields for the Guest column.
                             $guestName = $booking['first_name'] . ' ' . $booking['last_name'];
+
+                            // Format the dates for the page without changing them in MySQL.
+                            $arrival = new DateTime($booking['check_in']);
+                            $departure = new DateTime($booking['check_out']);
                             ?>
                             <tr>
                                 <td><?php echo (int) $booking['id']; ?></td>
                                 <td><?php echo htmlspecialchars($guestName); ?></td>
                                 <td><?php echo (int) $booking['room_number']; ?></td>
+                                <td><?php echo $arrival->format('d M Y'); ?></td>
+                                <td><?php echo $departure->format('d M Y'); ?></td>
+                                <td><?php echo htmlspecialchars($booking['status']); ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
