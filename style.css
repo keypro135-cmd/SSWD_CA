@@ -1,0 +1,202 @@
+/* Set the default font, text colour and background. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1f2937;
+    background: #f3f4f6;
+}
+
+h1,
+h2 {
+    margin: 0;
+    color: #14213d;
+}
+
+/* Centre the content and limit its width on large screens. */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.page-header {
+    padding: 16px 0;
+    margin-bottom: 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.page-header p {
+    margin: 0;
+    color: #4b5563;
+}
+
+.panel {
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.panel-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Give links and buttons the same appearance. */
+.button {
+    display: inline-block;
+    padding: 8px 14px;
+    font: inherit;
+    color: #ffffff;
+    background: #1d4ed8;
+    border: 1px solid #1d4ed8;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    filter: brightness(0.92);
+}
+
+.button-secondary {
+    color: #1f2937;
+    background: #ffffff;
+    border-color: #9ca3af;
+}
+
+.button-danger {
+    color: #991b1b;
+    background: #ffffff;
+    border-color: #dc2626;
+}
+
+/* Show which control is selected when using the keyboard. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* Let the search controls wrap when space is limited. */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Style the inputs and arrange the booking fields in two columns. */
+input,
+select {
+    padding: 8px;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Let the table scroll sideways on smaller screens. */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 8px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    color: #14213d;
+}
+
+/* Allow long guest names to break across lines. */
+td.guest-name {
+    white-space: normal;
+    min-width: 140px;
+    overflow-wrap: anywhere;
+}
+
+.actions .button {
+    padding: 4px 10px;
+}
+
+.status {
+    padding: 2px 8px;
+    background: #eef2ff;
+    border-radius: 12px;
+}
+
+/* Make error messages easy to spot. */
+.error-message {
+    padding: 8px 12px;
+    margin: 16px 0;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+/* Stack the form fields on narrow screens. */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
