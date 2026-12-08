@@ -87,10 +87,12 @@ $conn->close();
                                 <td><?php echo $arrival->format('d M Y'); ?></td>
                                 <td><?php echo $departure->format('d M Y'); ?></td>
                                 <td><?php echo htmlspecialchars($booking['status']); ?></td>
-                                <?php // Edit button sends the booking id to edit.php ?>
+                                <?php // Edit and Delete buttons send the booking id to their pages ?>
                                 <td class="actions">
                                     <a class="button button-secondary"
                                        href="edit.php?id=<?php echo (int) $booking['id']; ?>">Edit</a>
+                                    <a class="button button-danger"
+                                       href="delete.php?id=<?php echo (int) $booking['id']; ?>">Delete</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
