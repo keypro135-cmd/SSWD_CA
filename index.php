@@ -67,6 +67,7 @@ $conn->close();
                             <th>Check-in</th>
                             <th>Check-out</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -86,6 +87,11 @@ $conn->close();
                                 <td><?php echo $arrival->format('d M Y'); ?></td>
                                 <td><?php echo $departure->format('d M Y'); ?></td>
                                 <td><?php echo htmlspecialchars($booking['status']); ?></td>
+                                <?php // Edit button sends the booking id to edit.php ?>
+                                <td class="actions">
+                                    <a class="button button-secondary"
+                                       href="edit.php?id=<?php echo (int) $booking['id']; ?>">Edit</a>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
