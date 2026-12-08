@@ -1,17 +1,21 @@
 <?php
 
+// This page shows the list of all bookings
+// Connect to the database
 require __DIR__ . '/database.php';
 
+// Here we will keep the bookings and the error text
 $bookings = [];
 $loadError = '';
 
 try {
-    // Load the fields shown in the table, with the newest bookings first.
+    // Take the bookings from the database, newest first
     $result = $conn->query(
         'SELECT id, first_name, last_name, room_number, check_in, check_out, status
          FROM bookings ORDER BY id DESC'
     );
 
+    // Put every row into the array
     while ($row = $result->fetch_assoc()) {
         $bookings[] = $row;
     }
@@ -20,6 +24,7 @@ try {
     $loadError = 'The bookings could not be loaded. Check that sql/createDBV1.sql was imported.';
 }
 
+// We have the data, so close the connection
 $conn->close();
 
 ?>
@@ -29,6 +34,7 @@ $conn->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reservations - Hotel Management</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="page-header">
@@ -40,10 +46,13 @@ $conn->close();
 
     <main class="container">
         <section class="panel">
+            <?php // Title and the button that opens the new booking form ?>
             <div class="panel-title">
                 <h2>Reservations</h2>
+                <a class="button" href="add.php">+ New Booking</a>
             </div>
 
+            <?php // Show an error, an empty message or the table ?>
             <?php if ($loadError !== ''): ?>
                 <p role="alert"><?php echo htmlspecialchars($loadError); ?></p>
             <?php elseif (count($bookings) === 0): ?>
@@ -61,11 +70,12 @@ $conn->close();
                         </tr>
                     </thead>
                     <tbody>
+                        <?php // One row for each booking ?>
                         <?php foreach ($bookings as $booking): ?>
                             <?php
                             $guestName = $booking['first_name'] . ' ' . $booking['last_name'];
 
-                            // Format the dates for the page without changing them in MySQL.
+                            // Make the dates look nicer, in MySQL they stay the same
                             $arrival = new DateTime($booking['check_in']);
                             $departure = new DateTime($booking['check_out']);
                             ?>
