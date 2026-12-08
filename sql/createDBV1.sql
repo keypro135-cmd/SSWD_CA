@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS bookings (
     id          INT         NOT NULL AUTO_INCREMENT,  -- booking reference, made by MySQL
     first_name  VARCHAR(80) NOT NULL,
     last_name   VARCHAR(80) NOT NULL,
-    room_number INT         NOT NULL,                 -- not unique: no availability check
+    room_number INT         NOT NULL,                 -- not unique: PHP checks that dates do not overlap
     check_in    DATE        NOT NULL,
     check_out   DATE        NOT NULL,
     status      VARCHAR(20) NOT NULL DEFAULT 'Confirmed',
